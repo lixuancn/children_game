@@ -1,0 +1,17 @@
+/* 《飞刀小勇士》视觉精灵映射。每格逻辑尺寸为 512 × 512。 */
+.game-sprite {
+  display: inline-block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-image: url("./game-sprites-hand-throw-v2.png");
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  vertical-align: middle;
+}
+
+.game-sprite--knife { background-position: 0 0; }
+.game-sprite--target { background-position: 50% 0; }
+.game-sprite--knife-hud { background-position: 100% 0; }
+.game-sprite--hero-ready { background-position: 0 100%; }
+.game-sprite--hero-throw { background-position: 50% 100%; }
+.game-sprite--hero-celebrate { background-position: 100% 100%; }

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ddf4ff">
+    <meta name="description" content="儿童友好的泡沫飞刀时机游戏">
+    <title>飞刀小勇士</title>
+    <link rel="stylesheet" href="styles/main.css">
+  </head>
+  <body>
+    <main id="app" class="app" aria-busy="true">
+      <section id="loading-screen" class="screen screen--center">
+        <div class="card loading-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <h1>飞刀小勇士</h1>
+          <p id="loading-text">正在布置阳光训练场…</p>
+        </div>
+      </section>
+
+      <section id="menu-screen" class="screen screen--center hidden" aria-labelledby="game-title">
+        <div class="card menu-card">
+          <div class="sprite sprite--hero-ready" aria-hidden="true"></div>
+          <p class="eyebrow">阳光游乐场</p>
+          <h1 id="game-title">飞刀小勇士</h1>
+          <p>看准空位，把泡沫飞刀插上彩色转盘！</p>
+          <div class="button-stack">
+            <button id="start-button" class="button button--primary">▶ 开始游戏</button>
+            <button id="levels-button" class="button button--secondary">▦ 关卡选择</button>
+          </div>
+          <p class="key-hint"><kbd>空格</kbd> 投掷 · <kbd>P</kbd> 暂停</p>
+        </div>
+      </section>
+
+      <section id="levels-screen" class="screen hidden" aria-labelledby="levels-title">
+        <div class="panel page-panel">
+          <div class="page-heading">
+            <button class="icon-button" id="levels-back" aria-label="返回主菜单">←</button>
+            <div><p class="eyebrow">一步一步挑战</p><h1 id="levels-title">选择关卡</h1></div>
+          </div>
+          <div id="level-grid" class="level-grid"></div>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen game-screen hidden" aria-label="游戏区域">
+        <div class="game-shell">
+          <header class="hud" data-no-throw>
+            <div class="hud-pill"><span id="level-label">第 1 关</span></div>
+            <div class="hud-pill hud-remaining" aria-live="polite">
+              <span class="mini-knife" aria-hidden="true"></span><span id="remaining-label">×5</span>
+            </div>
+            <div class="hud-actions">
+              <button id="sound-button" class="icon-button" aria-label="关闭音效">
+                <svg aria-hidden="true"><use id="sound-icon" href="assets/ui-symbols.svg#sound-on"></use></svg>
+              </button>
+              <button id="pause-button" class="icon-button" aria-label="暂停游戏">
+                <svg aria-hidden="true"><use href="assets/ui-symbols.svg#pause"></use></svg>
+              </button>
+            </div>
+          </header>
+          <div id="canvas-wrap" class="canvas-wrap">
+            <canvas id="game-canvas" width="720" height="960" aria-label="旋转彩色靶盘游戏画面"></canvas>
+            <div id="countdown" class="countdown hidden" aria-live="assertive"></div>
+            <div id="game-message" class="game-message" aria-hidden="true"></div>
+            <div id="direction-badge" class="direction-badge" aria-label="靶盘顺时针旋转">
+              <svg aria-hidden="true"><use id="direction-icon" href="assets/ui-symbols.svg#direction-clockwise"></use></svg>
+              <span id="direction-text">顺时针</span>
+            </div>
+            <div id="wind-badge" class="wind-badge hidden" aria-label="当前风向与风力">
+              <span id="wind-arrow" class="wind-arrow" aria-hidden="true">→</span>
+              <span id="wind-text">风力</span>
+            </div>
+          </div>
+          <div class="game-controls" data-no-throw>
+            <button id="throw-button" class="throw-button" aria-label="投掷泡沫飞刀">投掷<span>空格</span></button>
+          </div>
+        </div>
+      </section>
+
+      <button id="shop-button" class="shop-fab" aria-label="打开金币商店" disabled>
+        <span aria-hidden="true">🪙</span><strong id="shop-button-coins">0</strong><span>商店</span>
+      </button>
+
+      <div id="shop-layer" class="shop-layer hidden">
+        <section class="shop-panel" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+          <header class="shop-heading">
+            <div>
+              <p class="eyebrow">只使用游戏金币 · 不含真实付费</p>
+              <h2 id="shop-title">勇士金币商店</h2>
+            </div>
+            <button id="shop-close" class="icon-button" aria-label="关闭商店">×</button>
+          </header>
+          <div class="shop-balance"><span aria-hidden="true">🪙</span> 当前金币：<strong id="shop-coins">0</strong></div>
+          <p id="equipped-summary" class="equipped-summary"></p>
+          <div id="shop-grid" class="shop-grid"></div>
+          <section class="blind-box-card" aria-labelledby="blind-box-title">
+            <div>
+              <h3 id="blind-box-title">🎁 惊喜盲盒</h3>
+              <p>60 金币一次。奖池：迷你 20%、巨型 20%、轻松 20%、高手 15%、星光 15%、彩虹 10%。重复奖励返还 30 金币。</p>
+            </div>
+            <button id="blind-box-button" class="button button--warm">抽一次 · 60 🪙</button>
+          </section>
+          <p id="shop-result" class="shop-result" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div id="modal-layer" class="modal-layer hidden" role="presentation">
+        <section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div id="dialog-art" class="dialog-art" aria-hidden="true">★</div>
+          <h2 id="dialog-title"></h2>
+          <p id="dialog-body"></p>
+          <div id="dialog-actions" class="button-stack"></div>
+        </section>
+      </div>
+
+      <div id="announcer" class="sr-only" aria-live="polite"></div>
+    </main>
+    <noscript><p class="noscript">请开启 JavaScript 后进入阳光训练场。</p></noscript>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
